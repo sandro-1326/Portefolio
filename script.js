@@ -1,6 +1,6 @@
 const projects = [
     { id: 1, title: "Prova de Aptidão (PAA)", category: "paa", year: "2023", desc: "Ponto de partida do percurso e objetivo de contar a história pessoal." },
-    { id: 2, title: "Luz e Movimento (CAM)", category: "cam", year: "2024", desc: "Estética do moodboard: néon sobre fundo escuro, inspirado em Takashi Ito." },
+    { id: 2, title: "Luz e Movimento (CAM)", category: "cam", year: "2024", desc: "Estética do moodboard: contraste e movimento, inspirado em Takashi Ito." },
     { id: 3, title: "Rastos de Luz (Vídeo)", category: "video", year: "2024", desc: "Experiências visuais com desfoque e película inspiradas em Peter Tscherkassky." },
     { id: 4, title: "Retratos Urbanos (Foto)", category: "foto", year: "2025", desc: "Abordagem fotográfica focada em texturas e contraste a preto e branco." },
     { id: 5, title: "Interface Web Futurista", category: "web", year: "2026", desc: "Projeto web interativo com conceitos originais e mixmédia." }
