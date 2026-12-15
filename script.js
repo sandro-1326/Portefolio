@@ -78,7 +78,7 @@ const projects = [
         webSites: [
             {
                 name: "Filme - Ran",
-                repoUrl: "https://github.com/sandro-1326/Filme.git",
+                repoUrl: "https://sandro-1326.github.io/Filme/flexx.html",
                 liveUrl: "",
                 previewImage: "./img/Captura de ecrã 2026-12-15, às 07.18.32.png"
             },
