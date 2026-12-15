@@ -361,13 +361,209 @@ nav a.active {
     grid-template-columns: 1fr;
 }
 
-/* Quando há galeria de imagens, Sinopse e Research ficam lado a lado em cima e o Resultado salta para baixo a largura total */
 .detail-grid.with-gallery-layout {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .detail-block.full-width-result {
     grid-column: 1 / -1;
+}
+
+/* Layout direto (sem sinopse/research) para Trabalhos em CAM */
+.detail-grid.cam-straight-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.cam-block {
+    border: 1px solid var(--border);
+    background-color: var(--bg);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cam-block h2 {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.cam-mix-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.cam-hero-item {
+    grid-column: 1 / -1;
+}
+
+.cam-photo-btn {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0;
+    cursor: pointer;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.cam-hero-item.cam-photo-btn {
+    aspect-ratio: 16 / 9;
+}
+
+.cam-photo-btn:hover {
+    border-color: var(--white);
+    transform: translateY(-2px);
+}
+
+.cam-photo-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.cam-loop-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.cam-loop-card {
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    overflow: hidden;
+}
+
+.cam-loop-card video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    background-color: var(--bg);
+}
+
+/* Layout direto para Aplicação Web */
+.detail-grid.web-straight-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.web-intro-box {
+    border: 1px solid var(--border);
+    background-color: var(--bg);
+    padding: 20px;
+}
+
+.web-intro-box p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.web-sites-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.web-site-card {
+    border: 1px solid var(--border);
+    background-color: var(--bg);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.web-site-card:hover {
+    border-color: var(--white);
+}
+
+.web-preview-frame {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    overflow: hidden;
+    position: relative;
+}
+
+.web-preview-frame iframe {
+    width: 200%;
+    height: 200%;
+    transform: scale(0.5);
+    transform-origin: top left;
+    border: 0;
+    pointer-events: none;
+}
+
+.web-preview-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.web-preview-fallback {
+    width: 100%;
+    height: 100%;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(180deg, var(--surface-elevated) 0%, var(--surface) 100%);
+}
+
+.web-preview-badge {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+}
+
+.web-preview-name {
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: var(--white);
+}
+
+.web-preview-hint {
+    font-size: 0.74rem;
+    color: var(--muted);
+}
+
+.web-site-title {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.web-site-url {
+    font-size: 0.76rem;
+    color: var(--muted);
+    word-break: break-all;
+}
+
+.web-site-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.web-site-actions .btn-secondary {
+    padding: 8px 12px;
+    font-size: 0.75rem;
 }
 
 .detail-block,
@@ -395,7 +591,7 @@ nav a.active {
     color: var(--muted);
 }
 
-/* Grelha 4x3 para as 10 Imagens no Resultado */
+/* Grelha para as Imagens no Resultado */
 .photo-gallery-grid {
     margin-top: 18px;
     display: grid;
@@ -626,6 +822,12 @@ footer {
     gap: 12px;
 }
 
+@media (max-width: 900px) {
+    .web-sites-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 @media (max-width: 768px) {
     header,
     footer {
@@ -637,8 +839,14 @@ footer {
         font-size: 1.75rem;
     }
 
-    .detail-grid.with-gallery-layout {
+    .detail-grid.with-gallery-layout,
+    .cam-mix-grid,
+    .cam-loop-grid {
         grid-template-columns: 1fr;
+    }
+
+    .cam-hero-item {
+        grid-column: auto;
     }
 
     .photo-gallery-grid {

@@ -3,10 +3,10 @@ const projects = [
         id: "paa",
         title: "FUGAZI (PAA)",
         category: "paa",
-        year: "2023",
+        year: "2025",
         hasVideo: true,
         videoTitle: "FUGAZI",
-        videoUrl: "", // Coloca aqui o link do YouTube ou Vimeo
+        videoUrl: "https://youtu.be/pp71YZ0tVY4",
         synopsis: "FUGAZI é uma curta-metragem experimental que explora a génese do espaço a partir da presença do som. Inspirado na teoria relacional de Leibniz, o filme propõe que o espaço só existe quando habitado — neste caso, pelo som. Através de uma montagem sensorial e progressiva, o som revela, transforma e colapsa o espaço, conduzindo o espectador por ciclos de criação e dissolução. Uma experiência audiovisual sobre o invisível que se torna visível quando ouvido.",
         research: "Partindo do tema Movimento, o projeto centrou-se no som como elemento estruturante (sonoplastia original inspirada no Japanoise, ritmo, cortes secos, room tones e sons de formigueiros, com ecos de fragmentação dadaísta, descontinuidade surrealista e atmosfera impressionista). Após descartar abordagens documentais e o conceito da sombra, a teoria relacional de Leibniz e a liberdade/textura da Handycam definiram a relação entre som, espaço e imagem.",
         result: "Curta-metragem experimental de 5 minutos que articula sonoplastia autoral e captação orgânica em Handycam para traduzir ciclos de criação e dissolução do espaço através do som."
@@ -15,13 +15,22 @@ const projects = [
         id: "cam",
         title: "Trabalhos em CAM",
         category: "cam",
-        year: "2024",
-        hasVideo: false,
-        videoTitle: "",
-        videoUrl: "",
-        synopsis: "Exploração visual de luz, movimento e ritmo ao longo do percurso em CAM.",
-        research: "Estética de moodboard e referências de movimento e contraste.",
-        result: "Registo visual em imagem do percurso desenvolvido em CAM."
+        year: "2026",
+        straightLayout: true,
+        camImages: [
+            "img/MarriageStory inserção_2.jpg",
+            "img/hibrido joaninha:tartaruga_2.jpg",
+            "img/retrato_2.jpg",
+            "img/Desafio 2_2.jpg",
+            "img/Desafio 6_2.jpg",
+            "img/desafio 4_2.jpg"
+        ],
+        camLoopVideos: [
+            "1º plano.mp4",
+            "Skate Sandro.avi",
+            "goblin tropa a descalar moontanha.avi",
+            "video_1.mp4"
+        ]
     },
     {
         id: "video",
@@ -31,7 +40,7 @@ const projects = [
         hasVideo: true,
         onlyResultVideo: true,
         videoTitle: "O espaço não observado",
-        videoUrl: "", // Coloca aqui o link de "O espaço não observado"
+        videoUrl: "https://youtu.be/UlyQrevRA6w",
         result: ""
     },
     {
@@ -39,13 +48,13 @@ const projects = [
         title: "Perspetiva Projetada",
         subtitle: "Rastos de Prata",
         category: "foto",
-        year: "2025",
+        year: "2026",
         hasVideo: false,
         videoTitle: "",
         videoUrl: "",
-        synopsis: "O projeto parte da ideia de perspetiva e do que existe do outro lado do olhar, aquilo que não se materializa de forma direta e escapa à compreensão imediata. Através do abstrato, de sombras e de silhuetas sobre o papel, a série procura tornar sensível um espaço invisível que não se vê, mas se sente.",
+        synopsis: "O projeto parte da ideia de perspetiva e do que existe do outro lado do olhar — aquilo que não se materializa de forma direta e escapa à compreensão imediata. Através do abstrato, de sombras e de silhuetas sobre o papel, a série procura tornar sensível um espaço invisível que não se vê, mas se sente.",
         research: "O conceito nasceu de uma reflexão original sobre a relação entre quem observa e o que é observado, sendo depois aprofundado através da Alegoria da Caverna de Platão. Tal como na caverna, o afunilar da atenção e dos sentidos conduz o olhar para um espaço estranho onde as projeções e as sombras assumem o lugar do próprio real.",
-        result: "Rastos de Prata — Série de 10 imagens",
+        result: "Rastos de Prata — Série de 10 imagens (grelha 4×3) explorando luz, sombra, texturas e projeções.",
         images: [
             "img/WhatsApp Image 2026-12-14 at 13.33.59 (4).jpeg",
             "img/WhatsApp Image 2026-12-14 at 13.33.59 (5).jpeg",
@@ -61,15 +70,29 @@ const projects = [
     },
     {
         id: "web",
-        title: "Exploração Multimédia / Web",
+        title: "Aplicação Web",
         category: "web",
         year: "2026",
-        hasVideo: false,
-        videoTitle: "",
-        videoUrl: "",
-        synopsis: "Aplicação web interativa com conceitos originais e direção de mixmédia.",
-        research: "Referências de interface, grelha e tipografia expressiva.",
-        result: "Estrutura navegável com vista em fila horizontal e páginas dedicadas."
+        webLayout: true,
+        introText: "Trabalhos e exercícios desenvolvidos ao longo da disciplina de Aplicação Web, onde fui testando estrutura, grelha e linguagem visual que serviram de base para este portfólio.",
+        webSites: [
+            {
+                name: "Filme",
+                repoUrl: "https://sandro-1326.github.io/Filme/",
+                previewImage: "img/Captura de ecrã 2026-12-15, às 07.18.32.png"
+            },
+            {
+                name: "Galeria Fotografica",
+                repoUrl: "https://sandro-1326.github.io/Photo-Gallery/",
+                previewImage: "img/Captura de ecrã 2026-12-15, às 07.13.51.png "
+            },
+            {
+                name: "Exercício",
+                repoUrl: "https://sandro-1326.github.io/Exercise/",
+                liveUrl: "", // Ex.: "https://sandro-1326.github.io/Exercise/"
+                previewImage: "img/Captura de ecrã 2026-12-15, às 07.19.44.png"
+            }
+        ]
     }
 ];
 
@@ -245,6 +268,9 @@ if (detailTitle) {
 
     function closeMediaModal() {
         if (!modal || !modalPlayer) return;
+        if (document.activeElement && modal.contains(document.activeElement)) {
+            document.activeElement.blur();
+        }
         modal.classList.remove("is-open");
         modal.setAttribute("aria-hidden", "true");
         modalPlayer.classList.remove("is-image-mode");
@@ -252,9 +278,105 @@ if (detailTitle) {
     }
 
     if (detailSections) {
-        detailSections.classList.remove("single-col", "with-gallery-layout");
+        detailSections.classList.remove("single-col", "with-gallery-layout", "cam-straight-layout", "web-straight-layout");
 
-        if (selected.onlyResultVideo) {
+        if (selected.webLayout) {
+            detailSections.classList.add("web-straight-layout");
+            const sites = Array.isArray(selected.webSites) ? selected.webSites : [];
+
+            detailSections.innerHTML = `
+                <section class="web-intro-box">
+                    <p>${selected.introText || ""}</p>
+                </section>
+
+                <section class="web-sites-grid" id="webSitesGrid"></section>
+            `;
+
+            const webSitesGrid = document.getElementById("webSitesGrid");
+            if (webSitesGrid) {
+                sites.forEach((site) => {
+                    const card = document.createElement("article");
+                    card.className = "web-site-card";
+
+                    let previewContent = "";
+                    if (site.liveUrl) {
+                        previewContent = `
+                            <iframe
+                                src="${site.liveUrl}"
+                                title="Pré-visualização de ${site.name}"
+                                loading="lazy">
+                            </iframe>
+                        `;
+                    } else if (site.previewImage) {
+                        previewContent = `<img src="${site.previewImage}" alt="Pré-visualização de ${site.name}" loading="lazy">`;
+                    } else {
+                        previewContent = `
+                            <div class="web-preview-fallback">
+                                <span class="web-preview-badge">1.ª Página</span>
+                                <span class="web-preview-name">${site.name}</span>
+                                <span class="web-preview-hint">Adiciona liveUrl (GitHub Pages) ou previewImage no script.js</span>
+                            </div>
+                        `;
+                    }
+
+                    const targetLink = site.liveUrl || site.repoUrl;
+
+                    card.innerHTML = `
+                        <div>
+                            <div class="web-preview-frame">${previewContent}</div>
+                            <h2 class="web-site-title" style="margin-top: 14px;">${site.name}</h2>
+                            <p class="web-site-url">${site.repoUrl}</p>
+                        </div>
+                        <div class="web-site-actions">
+                            ${targetLink ? `<a href="${targetLink}" target="_blank" rel="noopener noreferrer" class="btn-secondary">Abrir →</a>` : ""}
+                        </div>
+                    `;
+
+                    webSitesGrid.appendChild(card);
+                });
+            }
+        } else if (selected.straightLayout) {
+            detailSections.classList.add("cam-straight-layout");
+            const camImgs = Array.isArray(selected.camImages) ? selected.camImages : [];
+            const camVideos = Array.isArray(selected.camLoopVideos) ? selected.camLoopVideos : [];
+
+            detailSections.innerHTML = `
+                <section class="cam-block">
+                    <h2>Trabalhos &amp; Exercícios</h2>
+                    <div id="camMixGrid" class="cam-mix-grid"></div>
+                </section>
+
+                <section class="cam-block">
+                    <h2>Vídeos em Loop</h2>
+                    <div id="camLoopGrid" class="cam-loop-grid"></div>
+                </section>
+            `;
+
+            const camMixGrid = document.getElementById("camMixGrid");
+            if (camMixGrid) {
+                camImgs.forEach((imgSrc, index) => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = index === 0 ? "cam-photo-btn cam-hero-item" : "cam-photo-btn";
+                    btn.innerHTML = `
+                        <img src="${imgSrc}" alt="${selected.title} ${index + 1}" loading="lazy">
+                        <span class="photo-thumb-index">${String(index + 1).padStart(2, "0")}</span>
+                    `;
+                    btn.addEventListener("click", () => openImageModal(imgSrc, index));
+                    camMixGrid.appendChild(btn);
+                });
+            }
+
+            const camLoopGrid = document.getElementById("camLoopGrid");
+            if (camLoopGrid) {
+                camVideos.forEach((videoSrc) => {
+                    const card = document.createElement("div");
+                    card.className = "cam-loop-card";
+                    card.innerHTML = `<video src="${videoSrc}" autoplay loop muted playsinline controls></video>`;
+                    camLoopGrid.appendChild(card);
+                });
+            }
+        } else if (selected.onlyResultVideo) {
             detailSections.classList.add("single-col");
             detailSections.innerHTML = `
                 <section class="detail-block">
@@ -324,7 +446,9 @@ if (detailTitle) {
 
     if (closeModalBtn) closeModalBtn.addEventListener("click", closeMediaModal);
     if (modalBackdrop) modalBackdrop.addEventListener("click", closeMediaModal);
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeMediaModal();
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && modal && modal.classList.contains("is-open")) {
+            closeMediaModal();
+        }
     });
 }
