@@ -18,18 +18,18 @@ const projects = [
         year: "2026",
         straightLayout: true,
         camImages: [
-            "img/MarriageStory inserção_2.jpg",
-            "img/hibrido joaninha:tartaruga_2.jpg",
-            "img/retrato_2.jpg",
-            "img/Desafio 2_2.jpg",
-            "img/Desafio 6_2.jpg",
-            "img/desafio 4_2.jpg"
+            "img/MarriageStory inserção.png",
+            "img/hibrido joaninha:tartaruga.png",
+            "img/retrato.png",
+            "img/Desafio 2.png",
+            "img/Desafio 6.png",
+            "img/desafio 4.png"
         ],
         camLoopVideos: [
             "1º plano.mp4",
-            "Skate Sandro.avi",
-            "goblin tropa a descalar moontanha.avi",
-            "video_1.mp4"
+            "Skate Sandro.mp4",
+            "goblin tropa a descalar moontanha.mp4",
+            "BACK FLIP TROPA.mp4"
         ]
     },
     {
@@ -77,24 +77,55 @@ const projects = [
         introText: "Trabalhos e exercícios desenvolvidos ao longo da disciplina de Aplicação Web, onde fui testando estrutura, grelha e linguagem visual que serviram de base para este portfólio.",
         webSites: [
             {
-                name: "Filme",
-                repoUrl: "https://sandro-1326.github.io/Filme/",
+                name: "Filme - Ran",
+                repoUrl: "https://github.com/sandro-1326/Filme.git",
+                liveUrl: "",
                 previewImage: "img/Captura de ecrã 2026-12-15, às 07.18.32.png"
             },
             {
-                name: "Galeria Fotografica",
-                repoUrl: "https://sandro-1326.github.io/Photo-Gallery/",
-                previewImage: "img/Captura de ecrã 2026-12-15, às 07.13.51.png "
+                name: "Galeria Fotográfica",
+                repoUrl: " https://sandro-1326.github.io/Photo-Gallery/",
+                liveUrl: "",
+                previewImage: "img/Captura de ecrã 2026-12-15, às 07.13.51.png"
             },
             {
                 name: "Exercício",
                 repoUrl: "https://sandro-1326.github.io/Exercise/",
-                liveUrl: "", // Ex.: "https://sandro-1326.github.io/Exercise/"
+                liveUrl: "",
                 previewImage: "img/Captura de ecrã 2026-12-15, às 07.19.44.png"
             }
         ]
     }
 ];
+
+const aboutData = {
+    heading: "Sobre mim / Percurso",
+    paragraphs: [
+        "O cinema está no centro do que faço, interessa-me particularmente a cinematografia e tudo o que envolve conceber, rodar e produzir filmes. Para além da prática técnica e visual, acompanho de perto obras, realizadores, correntes e movimentos cinematográficos, construindo uma base de referência contínua.",
+        "O meu percurso formativo sempre esteve ligado às artes, tendo concluído o ensino secundário na Escola Artística Soares dos Reis. Atualmente situo-me no curso de Comunicação Audiovisual e Multimédia (CAM) na Universidade Lusófona, um percurso que surge em continuidade direta com aquilo que tenho estudado até hoje e onde o cinema continua a ser o meu objetivo até ao momento."
+    ]
+};
+
+const contactsData = {
+    heading: "Contactos",
+    items: [
+        {
+            label: "Email",
+            value: "sandroazevedo1326@gmail.com",
+            href: "mailto:sandroazevedo1326@gmail.com"
+        },
+        {
+            label: "Instagram",
+            value: "_az_sandro_",
+            href: "https://www.instagram.com/_az_sandro_/"
+        },
+        {
+            label: "GitHub",
+            value: "sandro-1326",
+            href: "https://github.com/sandro-1326"
+        }
+    ]
+};
 
 function toEmbedUrl(url) {
     if (!url) return "";
@@ -451,4 +482,31 @@ if (detailTitle) {
             closeMediaModal();
         }
     });
+}
+
+// Lógica da página sobre.html
+const aboutContent = document.getElementById("aboutContent");
+if (aboutContent) {
+    aboutContent.innerHTML = `
+        <h1 class="detail-title">${aboutData.heading}</h1>
+        <div class="detail-block">
+            ${aboutData.paragraphs.map((text) => `<p style="margin-bottom: 14px;">${text}</p>`).join("")}
+        </div>
+    `;
+}
+
+// Lógica da página contacto.html
+const contactContent = document.getElementById("contactContent");
+if (contactContent) {
+    contactContent.innerHTML = `
+        <h1 class="detail-title">${contactsData.heading}</h1>
+        <ul class="clean-list">
+            ${contactsData.items.map((item) => `
+                <li>
+                    <strong>${item.label}:</strong>
+                    <a href="${item.href}" ${item.href.startsWith("http") ? 'target="_blank" rel="noopener noreferrer"' : ""}>${item.value}</a>
+                </li>
+            `).join("")}
+        </ul>
+    `;
 }
