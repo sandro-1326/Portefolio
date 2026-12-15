@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio | Projetos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-projects">
+
+    <header>
+        <a href="index.html" class="logo">Portfólio / Percurso</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="projetos.html" class="active">Projetos</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="projects-main">
+        <div class="projects-header">
+            <h1 class="section-heading">Projetos</h1>
+            <p class="section-sub">Fila horizontal com filtros por área — clica no projeto ao centro para abrir a página do projeto.</p>
+        </div>
+
+        <!-- Filtros por Área (Plano B) -->
+        <div class="filters" role="group" aria-label="Filtrar projetos por área">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="cam">CAM</button>
+            <button class="filter-btn" data-filter="paa">PAA</button>
+            <button class="filter-btn" data-filter="foto">Foto</button>
+            <button class="filter-btn" data-filter="video">Vídeo</button>
+            <button class="filter-btn" data-filter="web">Web</button>
+        </div>
+
+        <!-- Fila Horizontal -->
+        <div class="carousel-container">
+            <button class="nav-arrow" id="prevBtn" aria-label="Projeto anterior">&#8592;</button>
+
+            <div class="row-track" id="track">
+                <!-- Preenchido via script.js -->
+            </div>
+
+            <button class="nav-arrow" id="nextBtn" aria-label="Próximo projeto">&#8594;</button>
+        </div>
+
+        <!-- Detalhe Rápido do Projeto Central -->
+        <div class="project-info">
+            <h2 class="project-title" id="projTitle">Título do Projeto</h2>
+            <p class="project-meta" id="projMeta">área · ano</p>
+            <a href="projeto.html" class="btn-primary open-project-link" id="openProjectBtn">Abrir Página do Projeto →</a>
+        </div>
+    </main>
+
+    <footer>
+        <span>Contacto · Redes</span>
+        <span>Fila Horizontal · Akira Kurosawa</span>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

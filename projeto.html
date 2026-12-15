@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio | Detalhe do Projeto</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-detail">
+
+    <header>
+        <a href="index.html" class="logo">Portfólio / Percurso</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="projetos.html" class="active">Projetos</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="detail-main">
+        <a href="projetos.html" class="back-link">← Voltar à fila de projetos</a>
+
+        <article class="detail-card" id="detailContainer">
+            <p class="detail-meta" id="detailMeta">ÁREA · ANO</p>
+            <h1 class="detail-title" id="detailTitle">Título do Projeto</h1>
+
+            <div class="detail-grid" id="detailSections">
+                <!-- Preenchido dinamicamente via script.js -->
+            </div>
+        </article>
+    </main>
+
+    <!-- Modal Expandido ao Centro do Ecrã -->
+    <div id="videoModal" class="video-modal" aria-hidden="true">
+        <div class="video-modal-backdrop" id="videoModalBackdrop"></div>
+        <div class="video-modal-box" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+            <div class="video-modal-header">
+                <span id="videoModalTitle" class="video-modal-title">Vídeo</span>
+                <button type="button" id="closeVideoModal" class="video-modal-close" aria-label="Fechar vídeo">✕ Fechar</button>
+            </div>
+            <div id="videoModalPlayer" class="video-modal-player"></div>
+        </div>
+    </div>
+
+    <footer>
+        <span>Contacto · Redes</span>
+        <span>Portfólio · Detalhe</span>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
