@@ -18,18 +18,18 @@ const projects = [
         year: "2026",
         straightLayout: true,
         camImages: [
-            "img/MarriageStory inserção.png",
-            "img/hibrido joaninha:tartaruga.png",
-            "img/retrato.png",
-            "img/Desafio 2.png",
-            "img/Desafio 6.png",
-            "img/desafio 4.png"
+            "./img/MarriageStory inserção.png",
+            "./img/hibrido joaninha:tartaruga.png",
+            "./img/retrato.png",
+            "./img/Desafio 2.png",
+            "./img/Desafio 6.png",
+            "./img/desafio 4.png"
         ],
         camLoopVideos: [
-            "1º plano.mp4",
-            "Skate Sandro.mp4",
-            "goblin tropa a descalar moontanha.mp4",
-            "BACK FLIP TROPA.mp4"
+            "./1º plano.mp4",
+            "./Skate Sandro.mp4",
+            "./goblin tropa a descalar moontanha.mp4",
+            "./BACK FLIP TROPA.mp4"
         ]
     },
     {
@@ -56,16 +56,16 @@ const projects = [
         research: "O conceito nasceu de uma reflexão original sobre a relação entre quem observa e o que é observado, sendo depois aprofundado através da Alegoria da Caverna de Platão. Tal como na caverna, o afunilar da atenção e dos sentidos conduz o olhar para um espaço estranho onde as projeções e as sombras assumem o lugar do próprio real.",
         result: "Rastos de Prata — Série de 10 imagens (grelha 4×3) explorando luz, sombra, texturas e projeções.",
         images: [
-            "img/WhatsApp Image 2026-12-14 at 13.33.59 (4).jpeg",
-            "img/WhatsApp Image 2026-12-14 at 13.33.59 (5).jpeg",
-            "img/WhatsApp Image 2026-12-14 at 13.33.59 (6).jpeg",
-            "img/WhatsApp Image 2026-12-14 at 13.33.59 (7).jpeg",
-            "img/WhatsApp Image 2026-12-14 at 13.33.59 (8).jpeg",
-            "img/WhatsApp Image 2026-12-14 at 13.33.59 (9).jpeg",
-            "img/WhatsApp Image 2026-12-14 at 13.33.59 (10).jpeg",
-            "img/WhatsApp Image 2026-12-14 at 13.33.59 (11).jpeg",
-            "img/WhatsApp Image 2026-12-14 at 13.33.59 (12).jpeg",
-            "img/WhatsApp Image 2026-12-14 at 13.33.59 (13).jpeg"
+            "./img/WhatsApp Image 2026-12-14 at 13.33.59 (4).jpeg",
+            "./img/WhatsApp Image 2026-12-14 at 13.33.59 (5).jpeg",
+            "./img/WhatsApp Image 2026-12-14 at 13.33.59 (6).jpeg",
+            "./img/WhatsApp Image 2026-12-14 at 13.33.59 (7).jpeg",
+            "./img/WhatsApp Image 2026-12-14 at 13.33.59 (8).jpeg",
+            "./img/WhatsApp Image 2026-12-14 at 13.33.59 (9).jpeg",
+            "./img/WhatsApp Image 2026-12-14 at 13.33.59 (10).jpeg",
+            "./img/WhatsApp Image 2026-12-14 at 13.33.59 (11).jpeg",
+            "./img/WhatsApp Image 2026-12-14 at 13.33.59 (12).jpeg",
+            "./img/WhatsApp Image 2026-12-14 at 13.33.59 (13).jpeg"
         ]
     },
     {
@@ -80,19 +80,19 @@ const projects = [
                 name: "Filme - Ran",
                 repoUrl: "https://github.com/sandro-1326/Filme.git",
                 liveUrl: "",
-                previewImage: "img/Captura de ecrã 2026-12-15, às 07.18.32.png"
+                previewImage: "./img/Captura de ecrã 2026-12-15, às 07.18.32.png"
             },
             {
                 name: "Galeria Fotográfica",
                 repoUrl: " https://sandro-1326.github.io/Photo-Gallery/",
                 liveUrl: "",
-                previewImage: "img/Captura de ecrã 2026-12-15, às 07.13.51.png"
+                previewImage: "./img/Captura de ecrã 2026-12-15, às 07.13.51.png"
             },
             {
                 name: "Exercício",
                 repoUrl: "https://sandro-1326.github.io/Exercise/",
                 liveUrl: "",
-                previewImage: "img/Captura de ecrã 2026-12-15, às 07.19.44.png"
+                previewImage: "./img/Captura de ecrã 2026-12-15, às 07.19.44.png"
             }
         ]
     }
